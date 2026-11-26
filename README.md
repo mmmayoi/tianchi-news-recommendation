@@ -8,14 +8,12 @@
 
 ## 现在的进度
 
-ItemCF 出来了，比热度好太多：
+召回做完了，四路合起来每个用户平均 51 个候选：
 
-| 方案 | MRR@5 | HR@5 |
-|---|---|---|
-| 全局热度 Top5 | 0.0219 | 0.0538 |
-| ItemCF 直接出 Top5 | 0.2184 | 0.3564 |
-
-做了两个小改动：相似度里加了位置衰减（越靠后点的时间权重越低），以及给点得太杂的活跃用户做了惩罚。第二条有没有用还没单独验。
+- ItemCF：主力
+- embedding 相似：拿文章的 250 维向量算余弦
+- 同类目热度：用户点过的类目里最热的几篇
+- 全局热门：兜底，防止候选项空空
 
 ## 目录
 
@@ -23,7 +21,8 @@ ItemCF 出来了，比热度好太多：
 .
 ├── code/
 │   ├── 01_hot.py       热度基线
-│   └── 02_itemcf.py    ItemCF，产出 i2i.pkl
+│   ├── 02_itemcf.py    ItemCF，产出 i2i.pkl
+│   └── 03_recall.py    四路召回融合，产出 cand.pkl
 ├── requirements.txt
 └── data/               自己下，不进仓库
 ```
@@ -48,4 +47,5 @@ pip install -r requirements.txt
 cd code
 python 01_hot.py
 python 02_itemcf.py
+python 03_recall.py
 ```
