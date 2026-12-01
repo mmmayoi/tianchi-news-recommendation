@@ -6,19 +6,18 @@
 
 评分是 MRR@5：命中第 1 位得 1 分，第 2 位 0.5 分，第 5 位 0.2 分，没命中 0 分，所有人平均。
 
-## 现在的进度
+## 结果
 
-召回做完，每路取 75 个，四路合起来人均 51 个候选。接着造特征，准备上 LightGBM 做精排。
+验证集做法：train 里按用户 8:2 切，验证用户最后一次点击当答案，前面几次当历史。
+分母是全部验证用户，答案没被召回也算 0 分。
 
-每个 (用户, 候选文章) 一条样本，27 个特征，大概这么几类：
+| 方案 | MRR@5 | HR@5 | NDCG@5 |
+|---|---|---|---|
+| 全局热度 Top5 | 0.0219 | 0.0538 | 0.0296 |
+| ItemCF 直接出 Top5（不过模型） | 0.2184 | 0.3564 | 0.2526 |
+| 四路召回 + LGB，K=75 | 0.2726 | 0.4428 | 0.3148 |
 
-- 召回侧：哪一路来的、路内分数、路内名次
-- 内容：embedding 余弦，和用户历史向量的相似度
-- 用户侧：点击总数、去重文章数、最后一次点击距今天数
-- 文章侧：字数、类目、年龄、类目热度、被点次数
-- 交叉：用户点过这个类目没有、类目占比、字数差
-
-训练集造了 264 万行，3.5 万个用户。
+LGB 早停在 887 轮，AUC 0.973。提交文件已经按 5 万用户 × 6 列写出来了。
 
 ## 目录
 
@@ -29,7 +28,10 @@
 │   ├── 02_itemcf.py    ItemCF，产出 i2i.pkl
 │   ├── 03_recall.py    四路召回融合，产出 cand.pkl
 │   ├── 04_feats_tr.py  造训练特征
-│   └── 05_feats_te.py  造测试特征
+│   ├── 05_feats_te.py  造测试特征
+│   └── 06_train.py     LGB 训练 + 评估 + 出提交文件
+├── results/logs/       各步骤运行日志
+├── submissions/submission.csv
 ├── requirements.txt
 └── data/               自己下，不进仓库
 ```
@@ -52,9 +54,10 @@
 ```bash
 pip install -r requirements.txt
 cd code
-python 01_hot.py
-python 02_itemcf.py
-python 03_recall.py
-python 04_feats_tr.py
-python 05_feats_te.py
+python 01_hot.py         # 先确认数据能读
+python 02_itemcf.py      # 算相似度，出 i2i.pkl
+python 03_recall.py      # 召回，出 cand.pkl
+python 04_feats_tr.py    # 训练特征
+python 05_feats_te.py    # 测试特征
+python 06_train.py       # 训练 + 评估 + 写 submission.csv
 ```

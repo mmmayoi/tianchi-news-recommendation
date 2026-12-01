@@ -1,0 +1,12 @@
+Training until validation scores don't improve for 80 rounds
+[400]	valid_0's auc: 0.972802
+[800]	valid_0's auc: 0.973263
+Early stopping, best iteration is:
+[887]	valid_0's auc: 0.97332
+iter 887 auc 0.9733203739795643
+STRICT(no inject, all users) n_all 7121 {'mrr5': 0.272644, 'hr1': 0.178486, 'hr3': 0.348687, 'hr5': 0.442775, 'ndcg5': 0.314838}
+COND(recalled only) n_all 4218 {'mrr5': 0.460289, 'hr1': 0.301328, 'hr3': 0.588668, 'hr5': 0.747511, 'ndcg5': 0.531523}
+coverage 0.5923
+recall_hit5(incl tail-fill) 0.592333
+sub (50000, 6) 0
+[('age_h', 1051237), ('cat_ratio', 258079), ('ic', 229732), ('gap_s', 195584), ('cf_s', 134670), ('cf_r', 102626), ('emb_s', 83583), ('cos_x', 78736), ('cat', 65817), ('u_last', 57771)]
