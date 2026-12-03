@@ -1,0 +1,5 @@
+band2      n=16367 mrr=0.287402 hr5=0.452435
+>=3 clicks n=23633 mrr=0.170670 hr5=0.289849
+ALL        n=40000 mrr=0.218434 hr5=0.356375
+
+band2 share of val 0.4092

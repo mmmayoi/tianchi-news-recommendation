@@ -1,0 +1,3 @@
+k200 pool 35606 k200 val 7121
+ItemCF-top5 on k200 val: mrr5=0.171682 hr5=0.290830
+ItemCF recall hit@200 on k200 val = 0.872490

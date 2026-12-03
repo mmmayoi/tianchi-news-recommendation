@@ -1,0 +1,10 @@
+Training until validation scores don't improve for 80 rounds
+[400]	valid_0's auc: 0.950119
+Early stopping, best iteration is:
+[544]	valid_0's auc: 0.950331
+iter 544 auc 0.9503309666904283
+STRICT(no inject, all users) n_all 7121 {'mrr5': 0.285554, 'hr1': 0.188878, 'hr3': 0.36259, 'hr5': 0.456537, 'ndcg5': 0.328016}
+COND(recalled only) n_all 4260 {'mrr5': 0.477332, 'hr1': 0.315728, 'hr3': 0.606103, 'hr5': 0.763146, 'ndcg5': 0.54831}
+coverage 0.5982
+recall_hit5(incl tail-fill) 0.598231
+done
